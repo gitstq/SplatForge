@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "splatforge"
+version = "1.0.0"
+description = "Lightweight 3D Gaussian Splat Point Cloud Intelligent Editing Engine"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "SplatForge Team"}
+]
+keywords = ["3d-gaussian-splatting", "point-cloud", "3dgs", "ply", "gaussian-splat", "editor"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy>=1.20.0",
+]
+
+[project.optional-dependencies]
+web = ["flask>=2.0.0"]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+all = ["splatforge[web,dev]"]
+
+[project.scripts]
+splatforge = "splatforge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/SplatForge"
+Repository = "https://github.com/gitstq/SplatForge"
+Issues = "https://github.com/gitstq/SplatForge/issues"
+
+[tool.setuptools.packages.find]
+include = ["splatforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
